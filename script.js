@@ -127,9 +127,9 @@ function renderPage(date) {
     week_number_dom.innerText = week
 
     const week_percentage_dom = document.getElementById('week-percentage')
-    const week_progress_dom = document.querySelector('.progress-bar .progress')
+    const week_progress_dom = document.getElementById('week-progress')
     const weekPercentage = getPercentageOfWeek(date)
-    week_progress_dom.style['width'] = weekPercentage * 100 + '%'
+    week_progress_dom.value = weekPercentage
     week_percentage_dom.innerText = toPercentage(weekPercentage)
 
     const today_dom = document.getElementById('today')
@@ -140,15 +140,15 @@ function renderPage(date) {
     last_week_dom.innerText = lastWeek(date.getFullYear())
 
     const year_percentage_dom = document.getElementById('year-percentage')
-    year_percentage_dom.innerText = toPercentage(getYearPercentage())
+    year_percentage_dom.innerText = toPercentage(getYearPercentage(date))
 }
 
 /**
  * 올해가 지난 정도를 구간 [0, 1]의 숫자로 반환합니다.
+ * @param {Date} [now]
  * @returns {number} between [0, 1]
  */
-function getYearPercentage() {
-    const now = new Date()
+function getYearPercentage(now = new Date()) {
     const start = new Date(now.getFullYear(), 0, 1)
     const end = new Date(now.getFullYear() + 1, 0, 1)
 

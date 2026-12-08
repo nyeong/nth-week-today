@@ -91,3 +91,13 @@ test('isoWeek: 연말과 연초에 ISO 주차 연도를 반환한다', () => {
     assert.deepEqual(script.isoWeek(new Date(2021, 0, 1)), { year: 2020, week: 53 })
     assert.deepEqual(script.isoWeek(new Date(2024, 11, 30)), { year: 2025, week: 1 })
 })
+
+test('getYearPercentage: 전달받은 날짜와 해당 연도의 길이를 사용한다', () => {
+    assert.equal(script.getYearPercentage(new Date(2024, 0, 1)), 0)
+    assert.equal(script.getYearPercentage(new Date(2025, 0, 1)), 0)
+    for (const year of [2024, 2025]) {
+        const start = new Date(year, 0, 1)
+        const end = new Date(year + 1, 0, 1)
+        assert.equal(script.getYearPercentage(new Date((start.getTime() + end.getTime()) / 2)), 0.5)
+    }
+})
