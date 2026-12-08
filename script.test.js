@@ -86,3 +86,13 @@ test('formatDate: 월요일부터 일요일까지 한국어로 표시해야한�
     assert.equal(script.formatDate(new Date(2026, 0, 1)), '2026년 1월 1일 목요일')
     assert.equal(script.formatDate(new Date(2026, 11, 31)), '2026년 12월 31일 목요일')
 })
+
+test('getYearPercentage: 전달받은 날짜와 해당 연도의 길이를 사용한다', () => {
+    assert.equal(script.getYearPercentage(new Date(2024, 0, 1)), 0)
+    assert.equal(script.getYearPercentage(new Date(2025, 0, 1)), 0)
+    for (const year of [2024, 2025]) {
+        const start = new Date(year, 0, 1)
+        const end = new Date(year + 1, 0, 1)
+        assert.equal(script.getYearPercentage(new Date((start.getTime() + end.getTime()) / 2)), 0.5)
+    }
+})
