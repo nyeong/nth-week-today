@@ -34,11 +34,8 @@
         </main>
 
         <div class="progress-bar">
-            <div class="bar">
-                <span class="progress"></span>
-                <span id="week-percentage"></span>
-            </div>
-            <div class="description">이번주</div>
+            <progress id="week-progress" aria-label="이번 주 진행률" max="1" value="0"></progress>
+            <div class="description">이번 주 <span id="week-percentage"></span></div>
         </div>
 
         <ul>

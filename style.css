@@ -1,6 +1,4 @@
 :root {
-    --primary-color: #81A1C1;
-    --primary-color-rgb: 129,161,193;
     --background-color: #4C566A;
     --text-color: #ECEFF4;
 }
@@ -46,27 +44,11 @@ body {
     font-size: 140%;
 }
 
-.progress-bar .bar {
-    overflow: hidden;
-    z-index: 2;
-    text-align: center;
-    position: relative;
+#week-progress {
+    display: block;
     width: 100%;
     height: 2rem;
-    border-radius: 50px;
-    border: 1px solid var(--text-color);
-}
-
-.progress-bar .progress {
-    z-index: -10;
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    content: '';
-    background: var(--primary-color);
-    box-shadow: 2px 14px 15px -7px rgba(var(--primary-color-rgb), 0.36);
-    transition: width 5s ease;
+    accent-color: #ECEFF4;
 }
 
 .progress-bar .description {
@@ -85,5 +67,5 @@ footer {
 }
 
 footer a {
-    color: #81A1C1;
+    color: var(--text-color);
 }
