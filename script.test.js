@@ -87,6 +87,11 @@ test('formatDate: 월요일부터 일요일까지 한국어로 표시해야한�
     assert.equal(script.formatDate(new Date(2026, 11, 31)), '2026년 12월 31일 목요일')
 })
 
+test('isoWeek: 연말과 연초에 ISO 주차 연도를 반환한다', () => {
+    assert.deepEqual(script.isoWeek(new Date(2021, 0, 1)), { year: 2020, week: 53 })
+    assert.deepEqual(script.isoWeek(new Date(2024, 11, 30)), { year: 2025, week: 1 })
+})
+
 test('getYearPercentage: 전달받은 날짜와 해당 연도의 길이를 사용한다', () => {
     assert.equal(script.getYearPercentage(new Date(2024, 0, 1)), 0)
     assert.equal(script.getYearPercentage(new Date(2025, 0, 1)), 0)

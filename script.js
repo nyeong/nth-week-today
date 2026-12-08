@@ -57,18 +57,22 @@ function ordinalDays(date) {
 /**
  * 주어진 날의 주수를 반환합니다.
  * @param {Date} date
- * @returns {number}
+ * @returns {{ year: number, week: number }}
  */
-function weekNumber(date) {
+function isoWeek(date) {
     const ordinal_days = ordinalDays(date)
     const current_year = date.getFullYear()
     // weekday: 월요일-일요일 = 1-7
     const weekday = date.getDay() ? date.getDay() : 7
     const week = Math.floor((ordinal_days - weekday + 10) / 7)
 
-    if (week < 1) { return lastWeek(current_year - 1) }
-    else if (week > lastWeek(current_year)) { return 1 }
-    else { return week }
+    if (week < 1) { return { year: current_year - 1, week: lastWeek(current_year - 1) } }
+    if (week > lastWeek(current_year)) { return { year: current_year + 1, week: 1 } }
+    return { year: current_year, week }
+}
+
+function weekNumber(date) {
+    return isoWeek(date).week
 }
 
 /**
@@ -116,10 +120,11 @@ function formatDate(date) {
  * @returns {undefined}
  */
 function renderPage(date) {
-    const week_number = weekNumber(date)
+    const { year, week } = isoWeek(date)
+    document.getElementById('week-year').textContent = year
 
     const week_number_dom = document.getElementById('week-number')
-    week_number_dom.innerText = week_number
+    week_number_dom.innerText = week
 
     const week_percentage_dom = document.getElementById('week-percentage')
     const week_progress_dom = document.getElementById('week-progress')
@@ -130,6 +135,7 @@ function renderPage(date) {
     const today_dom = document.getElementById('today')
     today_dom.innerText = formatDate(date)
 
+    document.getElementById('calendar-year').textContent = date.getFullYear()
     const last_week_dom = document.getElementById('last-week')
     last_week_dom.innerText = lastWeek(date.getFullYear())
 
@@ -160,7 +166,7 @@ if (typeof document !== 'undefined') {
 
 if (typeof module !== 'undefined') {
     module.exports = {
-        isLeap, firstWeekday, lastWeek, ordinalDays, weekNumber,
+        isLeap, firstWeekday, lastWeek, ordinalDays, weekNumber, isoWeek,
         toPercentage, getPercentageOfWeek, formatDate, getYearPercentage,
     }
 }
