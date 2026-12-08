@@ -122,9 +122,9 @@ function renderPage(date) {
     week_number_dom.innerText = week_number
 
     const week_percentage_dom = document.getElementById('week-percentage')
-    const week_progress_dom = document.querySelector('.progress-bar .progress')
+    const week_progress_dom = document.getElementById('week-progress')
     const weekPercentage = getPercentageOfWeek(date)
-    week_progress_dom.style['width'] = weekPercentage * 100 + '%'
+    week_progress_dom.value = weekPercentage
     week_percentage_dom.innerText = toPercentage(weekPercentage)
 
     const today_dom = document.getElementById('today')
